@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NORTHLIGHT — The Aurora Sled Run</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a2e4a'/%3E%3Cpath d='M2 12 Q10 4 18 10 T30 8 V16 Q20 22 12 16 T2 18 Z' fill='%235eeaa0'/%3E%3Cpath d='M4 28 L13 17 L19 24 L24 18 L29 28 Z' fill='%23eaf4ff'/%3E%3C/svg%3E">
+<meta name="description" content="An open-world winter game: drive a dog sled across the frozen fjord of Frostmere, gather ember crystals, light the four aurora braziers and release the sky lanterns at the Summit Shrine.">
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: #0a1626; color: #eaf4ff;
+    font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  }
+  #stage { position: fixed; inset: 0; display: grid; place-items: center;
+    background: radial-gradient(120% 90% at 50% 0%, #16324f 0%, #0a1626 62%, #060e1a 100%); }
+  canvas#game {
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    display: block; border-radius: 6px;
+    box-shadow: 0 18px 70px rgba(0,0,0,.65), 0 0 0 2px rgba(140,220,255,.18);
+    background: #dcecf7; cursor: crosshair; touch-action: none;
+  }
+  #fallback { position: fixed; left: 12px; bottom: 10px; font-size: 13px; opacity: .75; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720" aria-label="NORTHLIGHT open world game canvas"></canvas>
+</div>
+<noscript><p id="fallback">NORTHLIGHT needs JavaScript and a keyboard. WASD move · E talk / use · F dog sled · M map · P pause.</p></noscript>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
